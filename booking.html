@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز موعد - صالون لمسة إبداعية</title>
+<style>
+:root {
+  --gold: #d4af37;
+  --dark: #2a1e17;
+  --darker: #1b130e;
+  --card-bg: #3a2b22;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--darker);
+  color: var(--gold);
+}
+header {
+  background: var(--dark);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+nav ul li a {
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+nav ul li a:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+main {
+  padding: 20px;
+  text-align: center;
+}
+form {
+  background: var(--card-bg);
+  padding: 25px;
+  max-width: 500px;
+  margin: 20px auto;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  color: #fff4ce;
+}
+form input, form select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--darker);
+  color: var(--gold);
+}
+form input::placeholder { color: #ffd966; }
+form button {
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+form button:hover { background: #e6c45d; }
+#barberPhone {
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+#barberPhone a { color: var(--gold); text-decoration: none; }
+#barberPhone a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>حجز موعد</h1>
+<nav>
+  <ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="services.html">خدماتنا</a></li>
+    <li><a href="gallery.html">معرض الصور</a></li>
+    <li><a href="barbers.html">الحلاقين</a></li>
+    <li><a href="booking.html">الحجز</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<h2>املأ بياناتك للحجز</h2>
+
+<form id="bookingForm">
+<input type="text" id="name" placeholder="اسمك الكامل" required>
+<input type="tel" id="phone" placeholder="رقم الهاتف" required>
+
+<select id="barber" required>
+<option value="">اختر الحلاق</option>
+<option value="السيد" data-phone="0548840672">السيد</option>
+<option value="محمد" data-phone="0565299759">محمد</option>
+<option value="عبدالله" data-phone="0566863776">عبدالله</option>
+<option value="سمير" data-phone="0548840672">سمير</option>
+</select>
+
+<p id="barberPhone"></p>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+<button type="submit">احجز عبر واتساب</button>
+</form>
+</main>
+
+<footer>
+© 2025 صالون لمسة إبداعية
+</footer>
+
+<script>
+const phoneNumber = "966509084202";
+const barberSelect = document.getElementById("barber");
+const barberPhone = document.getElementById("barberPhone");
+
+barberSelect.addEventListener("change", function() {
+  const phone = barberSelect.options[barberSelect.selectedIndex].getAttribute("data-phone");
+  barberPhone.innerHTML = phone ? `📞 رقم الحلاق: <a href="tel:${phone}">${phone}</a>` : "";
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const userPhone = document.getElementById("phone").value.trim();
+  const barber = barberSelect.value;
+  const barberNum = barberSelect.options[barberSelect.selectedIndex].getAttribute("data-phone");
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+
+  if(!barber){
+    alert("يرجى اختيار الحلاق");
+    return;
+  }
+
+  const message = `مرحباً، أنا ${name}، رقم الهاتف: ${userPhone}، أرغب في حجز موعد مع الحلاق ${barber} (${barberNum}) بتاريخ ${date} الساعة ${time}`;
+  const encodedMessage = encodeURIComponent(message);
+
+  window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدماتنا - صالون لمسة إبداعية</title>
+
+<style>
+/* ألوان فاخرة */
+:root {
+  --gold: #d4af37;
+  --dark: #2a1e17;
+  --darker: #1b130e;
+  --card-bg: #3a2b22;
+}
+
+/* إعدادات عامة */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+  direction: rtl;
+  background: var(--darker);
+  color: var(--gold);
+}
+
+/* الهيدر */
+header {
+  background: var(--dark);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--gold);
+}
+
+/* القائمة */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  color: var(--gold);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+
+nav ul li a:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* المحتوى */
+main {
+  padding: 25px;
+  text-align: center;
+}
+
+/* عنوان */
+h2 {
+  font-size: 26px;
+  margin-top: 0;
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* كروت الخدمات */
+.services-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px auto 0 auto;
+  max-width: 1000px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+
+.services-list li {
+  background: var(--card-bg);
+  width: calc(33% - 20px);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 10px rgba(212,175,55,0.3);
+  color: #fff4ce;
+}
+
+.services-list li .icon {
+  font-size: 34px;
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.services-list strong {
+  color: var(--gold);
+  font-size: 18px;
+}
+
+/* للجوال */
+@media (max-width: 900px) {
+  .services-list li {
+    width: calc(50% - 20px);
+  }
+}
+
+@media (max-width: 600px) {
+  nav ul { flex-direction: column; }
+  .services-list li {
+    width: 100%;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>صالون لمسة إبداعية</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="services.html">خدماتنا</a></li>
+      <li><a href="gallery.html">معرض الصور</a></li>
+      <li><a href="barbers.html">الحلاقين</a></li>
+      <li><a href="booking.html">الحجز</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>خدماتنا</h2>
+
+  <ul class="services-list">
+
+    <li>
+      <div class="icon">✂️</div>
+      <strong>قص الشعر الرجالي</strong>
+      <p>قصات كلاسيكية وعصرية بخبرة عالية.</p>
+    </li>
+
+    <li>
+      <div class="icon">💈</div>
+      <strong>تسريحات احترافية</strong>
+      <p>تسريحات تناسب جميع المناسبات.</p>
+    </li>
+
+    <li>
+      <div class="icon">🧖</div>
+      <strong>تنظيف البشرة</strong>
+      <p>جلسات عناية فائقة ونضارة للبشرة.</p>
+    </li>
+
+    <li>
+      <div class="icon">🎨</div>
+      <strong>صبغات وتلوين</strong>
+      <p>أفضل أنواع الصبغات الآمنة.</p>
+    </li>
+
+    <li>
+      <div class="icon">✨</div>
+      <strong>علاجات الشعر</strong>
+      <p>كيراتين – بروتين – تنعيم وفرد.</p>
+    </li>
+
+    <li>
+      <div class="icon">💼</div>
+      <strong>VIP خدمة</strong>
+      <p>عناية كاملة ومميزة حسب الطلب.</p>
+    </li>
+
+  </ul>
+</main>
+
+<footer style="text-align:center; padding:15px; border-top:1px solid var(--gold); margin-top:20px;">
+  <p style="margin:0; color:var(--gold);">© 2025 صالون لمسة إبداعية</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتصل بنا - صالون لمسة إبداعية</title>
+
+<style>
+:root {
+  --gold: #d4af37;
+  --dark: #2a1e17;
+  --darker: #1b130e;
+  --card-bg: #3a2b22;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+  direction: rtl;
+  background: var(--darker);
+  color: var(--gold);
+}
+
+header {
+  background: var(--dark);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  color: var(--gold);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+
+nav ul li a:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+main {
+  padding: 25px;
+  text-align: center;
+}
+
+.contact-info {
+  background: var(--card-bg);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 500px;
+  border: 2px solid var(--gold);
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.contact-info a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact-info a:hover {
+  color: #fff;
+}
+
+form {
+  background: var(--card-bg);
+  padding: 25px;
+  max-width: 500px;
+  margin: 30px auto;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  color: #fff4ce;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--darker);
+  color: var(--gold);
+}
+
+form input::placeholder, form textarea::placeholder {
+  color: #ffd966;
+}
+
+form button {
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+form button:hover {
+  background: #e6c45d;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>اتصل بنا</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="services.html">خدماتنا</a></li>
+      <li><a href="gallery.html">معرض الصور</a></li>
+      <li><a href="barbers.html">الحلاقين</a></li>
+      <li><a href="booking.html">الحجز</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>نرحب برسائلكم</h2>
+
+  <!-- رقم الجوال الظاهر -->
+  <div class="contact-info">
+    <p>📞 رقم الجوال للتواصل المباشر: <a href="tel:0509084202">0509084202</a></p>
+    <p>📧 البريد الإلكتروني: <a href="mailto:lamsaebdaia1@gmail.com">lamsaebdaia1@gmail.com</a></p>
+    <p>موقعنا على خرائط جوجل: <a href="https://maps.app.goo.gl/UukXwGv1zBkBVZPYA" target="_blank">عرض الخريطة</a></p>
+
+  </div>
+
+  <!-- نموذج الرسائل -->
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="اسمك الكامل" required>
+    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+    <textarea id="message" placeholder="رسالتك" required></textarea>
+    <button type="submit">إرسال</button>
+  </form>
+</main>
+
+<footer>
+  © 2025 صالون لمسة إبداعية
+</footer>
+
+<script>
+// إرسال النموذج إلى البريد الإلكتروني
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent("رسالة من موقع صالون لمسة إبداعية");
+  const body = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالرسالة:\n${message}`);
+
+  window.location.href = `mailto:lamsaebdaia1@gmail.com?subject=${subject}&body=${body}`;
+
+  alert("تم فتح البريد لإرسال رسالتك. شكراً لتواصلك معنا!");
+});
+</script>
+
+</body>
+</html>

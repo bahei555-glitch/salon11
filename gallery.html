@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض الصور - صالون لمسة إبداعية</title>
+<style>
+:root {
+  --gold: #d4af37;
+  --dark: #2a1e17;
+  --darker: #1b130e;
+  --card-bg: #3a2b22;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--darker);
+  color: var(--gold);
+}
+header {
+  background: var(--dark);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+}
+header h1 { margin: 0; }
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+nav ul li a {
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+nav ul li a:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+}
+.gallery-container img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--gold);
+  transition: transform 0.3s;
+}
+.gallery-container img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>معرض الصور</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="services.html">خدماتنا</a></li>
+      <li><a href="gallery.html">معرض الصور</a></li>
+      <li><a href="barbers.html">الحلاقين</a></li>
+      <li><a href="booking.html">الحجز</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<div class="gallery-container" id="gallery">
+  <!-- الصور ستضاف هنا تلقائيًا -->
+</div>
+</main>
+
+<script>
+// قائمة الصور داخل مجلد "images"
+const imageNames = [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg"
+  
+
+];
+
+// إضافة الصور تلقائيًا
+const gallery = document.getElementById("gallery");
+imageNames.forEach(name => {
+  const img = document.createElement("img");
+  img.src = `images/${name}`;
+  img.alt = name;
+  gallery.appendChild(img);
+});
+</script>
+
+</body>
+</html>
